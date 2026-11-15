@@ -37,6 +37,7 @@
 
 void fsm_speaker_onn(void);
 void fsm_speaker_off(void);
+int aw87xxx_audio_scene_load(uint8_t mode, int32_t channel);
 
 #define SKIP_SWRDG
 
@@ -101,10 +102,12 @@ static int mt6833_mt6359_spk_amp_event(struct snd_soc_dapm_widget *w,
 	case SND_SOC_DAPM_POST_PMU:
 		/* spk amp on control */
 		fsm_speaker_onn();
+		aw87xxx_audio_scene_load(1, 0);
 		break;
 	case SND_SOC_DAPM_PRE_PMD:
 		/* spk amp off control */
 		fsm_speaker_off();
+		aw87xxx_audio_scene_load(0, 0);
 		break;
 	default:
 		break;
