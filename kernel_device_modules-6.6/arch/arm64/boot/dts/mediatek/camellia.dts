@@ -656,6 +656,10 @@
 	ac_charger_input_current = <2050000>;
 };
 
+&usb {
+	host-suspend-disable;
+};
+
 &smi_disp_common {
 	mmdvfs-dvfsrc-vcore-supply = <&dvfsrc_vcore>;
 };
